@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Kakak Aty</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #e6b7c9;
+    overflow: hidden;
+}
+
+/* screen */
+.screen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* gift */
+.gift {
+    font-size: 90px;
+    cursor: pointer;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: scale(1.15); }
+}
+
+/* game */
+.heart {
+    font-size: 70px;
+    cursor: pointer;
+    animation: float 1.2s infinite alternate;
+}
+
+@keyframes float {
+    to { transform: translateY(-15px); }
+}
+
+/* box */
+.box {
+    background: rgba(255,255,255,0.25);
+    padding: 22px;
+    border-radius: 20px;
+    max-width: 420px;
+}
+
+img {
+    width: 100%;
+    border-radius: 16px;
+    margin-bottom: 15px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 28px;
+    border-radius: 25px;
+    border: none;
+    background: #ff6f91;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="music" src="Perfect - Ed Sheeran.mp3"></audio>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="s1">
+    <div>
+        <div class="gift" onclick="openGift()">🎁</div>
+        <p>Tap kadonya 🤍</p>
+    </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="s2">
+    <div>
+        <div class="heart" onclick="tapHeart()">💖</div>
+        <p>Klik hati 5x</p>
+        <p id="count">0 / 5</p>
+    </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="s3">
+    <div class="box">
+        <img src="kk aty.jpg">
+        <h2>🎉 Selamat Ulang Tahun ke-23 Kakak Aty 🤍</h2>
+        <p>
+            Semoga selalu diberi kesehatan, kebahagiaan,
+            dan semua doa baik terwujud di waktu terbaik ✨
+        </p>
+        <button onclick="playMusic()">Putar Lagu 🎵</button>
+    </div>
+</div>
+
+<script>
+let tap = 0;
+
+function openGift() {
+    s1.classList.remove("active");
+    s2.classList.add("active");
+}
+
+function tapHeart() {
+    tap++;
+    count.innerText = tap + " / 5";
+    if (tap >= 5) {
+        s2.classList.remove("active");
+        s3.classList.add("active");
+    }
+}
+
+function playMusic() {
+    const music = document.getElementById("music");
+    music.volume = 1;
+    music.play().catch(() => {
+        alert("Tap sekali lagi ya biar lagunya jalan 🤍");
+    });
+}
+</script>
+
+</body>
+</html>
